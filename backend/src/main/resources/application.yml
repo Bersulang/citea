@@ -1,0 +1,73 @@
+# 所有可调的值都来自项目根目录的 .env，这里不设默认值。
+spring:
+  application:
+    name: kbqa-backend
+  config:
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: ${UPLOAD_MAX_FILE_SIZE_MB}MB
+      max-request-size: ${UPLOAD_MAX_REQUEST_SIZE_MB}MB
+  mvc:
+    async:
+      # 流式问答的最长时间
+      request-timeout: ${CHAT_REQUEST_TIMEOUT}
+  task:
+    execution:
+      # 项目自定义了文档入库线程池（ingestExecutor），Spring Boot 默认就不再创建通用线程池，
+      # 流式问答的异步处理会退回到不适合生产的 SimpleAsyncTaskExecutor。force 让它照常创建，
+      # Spring MVC 的异步请求（SSE 流式问答）会自动使用这个线程池。
+      mode: force
+      thread-name-prefix: mvc-async-
+      pool:
+        core-size: ${MVC_ASYNC_THREADS}
+
+server:
+  port: ${BACKEND_PORT}
+
+mybatis-plus:
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+  configuration:
+    map-underscore-to-camel-case: true
+
+kbqa:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl: ${JWT_TTL}
+  upload:
+    # 相对路径按项目根目录解析
+    dir: ${UPLOAD_DIR}
+    max-file-size-mb: ${UPLOAD_MAX_FILE_SIZE_MB}
+    max-request-size-mb: ${UPLOAD_MAX_REQUEST_SIZE_MB}
+  ingest:
+    threads: ${INGEST_THREADS}
+    queue-capacity: ${INGEST_QUEUE_CAPACITY}
+  ai:
+    base-url: http://${AI_SERVICE_HOST}:${AI_SERVICE_PORT}
+    internal-token: ${INTERNAL_TOKEN}
+    connect-timeout: ${AI_CONNECT_TIMEOUT}
+    ingest-timeout: ${AI_INGEST_TIMEOUT}
+    # 流式问答中相邻两条数据的最大间隔（AI 服务按 SSE_PING_SECONDS 发送心跳）
+    chat-idle-timeout: ${AI_CHAT_IDLE_TIMEOUT}
+  model:
+    # 加密用户自定义模型的 API Key
+    secret: ${MODEL_SECRET}
+  chat:
+    max-question-length: ${QUESTION_MAX_LENGTH}
+    # 传给 AI 服务的历史轮数取两者中较大的一个
+    rewrite-history-turns: ${REWRITE_HISTORY_TURNS}
+    answer-history-turns: ${ANSWER_HISTORY_TURNS}
+
+logging:
+  level:
+    com.zyh.kbqa: info
+    # 部分工具（如 LibreOffice、WPS）另存的 .doc 文件头字段不完全符合规范，POI 能正常解析，
+    # 但每次都会打印一条 FIB 校验警告，这里只屏蔽这一个类的警告
+    org.apache.poi.hwpf.model.FileInformationBlock: error

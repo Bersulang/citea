@@ -1,0 +1,34 @@
+# 环境变量与本地密钥（绝不提交）
+.env
+.env.*
+!.env.example
+
+# 操作系统与编辑器
+.DS_Store
+.idea/
+**/.idea/
+.vscode/
+*.iml
+.claude/
+
+# 个人论文、内部草稿与本地穿透工具
+docs/论文/
+技术方案.md
+natapp
+natapp_*
+config.ini
+
+# 运行时数据、上传文件与实验输出
+data/
+eval/runs/
+*.log
+
+# 构建产物与依赖缓存
+backend/target/
+ai-service/.venv/
+ai-service/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo

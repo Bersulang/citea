@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="citea-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#citea-bg)" />
+  <path
+    d="M21.2 11.1A7.6 7.6 0 1 0 21.2 20.9"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.9"
+    stroke-linecap="round"
+  />
+  <path
+    d="M21.6 12.2c.35 1.85 1.15 2.65 3 3-1.85.35-2.65 1.15-3 3-.35-1.85-1.15-2.65-3-3 1.85-.35 2.65-1.15 3-3Z"
+    fill="#ffffff"
+  />
+</svg>

@@ -1,0 +1,8 @@
+// 问题集：每行一道题（以 // 开头的行会被忽略）。
+// set: tune（调参集 20 题）/ test（评测集 40 题）；type: answerable / no_evidence / followup
+// evidence.quote 填原文中能支撑答案的一句话（建议 60 字以内，原样复制），用于自动判定检索是否命中。
+// 下面三行是示例，替换成你自己的文档和题目。
+{"id":"T001","set":"tune","type":"answerable","group":null,"turn":1,"question":"Redis 有哪两种持久化方式？","reference":"RDB 快照和 AOF 追加写命令日志。","evidence":[{"doc":"note.txt","quote":"RDB 是快照持久化，AOF 记录每条写命令。"}]}
+{"id":"T002","set":"tune","type":"no_evidence","group":null,"turn":1,"question":"Kafka 的分区副本是怎么选主的？","reference":"资料中没有相关内容，应拒答。","evidence":[]}
+{"id":"T003","set":"tune","type":"followup","group":"G01","turn":1,"question":"Redis 是什么？","reference":"基于内存的键值数据库，常用于缓存。","evidence":[{"doc":"note.txt","quote":"Redis 是一个基于内存的键值数据库，常用于缓存。"}]}
+{"id":"T004","set":"tune","type":"followup","group":"G01","turn":2,"question":"它怎么做持久化？","reference":"RDB 和 AOF 两种方式。","evidence":[{"doc":"note.txt","quote":"RDB 是快照持久化，AOF 记录每条写命令。"}]}
